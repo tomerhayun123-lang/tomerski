@@ -541,6 +541,12 @@ ul{ list-style:none; }
   grid-template-columns: 1fr 1fr;
   gap: 30px;
 }
+.services-grid > .service-card:only-child{
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: 100%;
+  max-width: 42rem;
+}
 .service-card{
   background:#fff;
   border-radius: var(--radius);
