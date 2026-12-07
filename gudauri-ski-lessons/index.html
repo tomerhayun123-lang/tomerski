@@ -31,7 +31,6 @@
     h1, h2, h3, p { margin: 0; }
     h1, h2, h3 { line-height: 1.15; text-wrap: balance; }
     h2 { font-size: clamp(1.65rem, 4vw, 2.55rem); }
-    .discipline h2 { font-size: 1.3rem; }
     a { color: inherit; text-underline-offset: .24em; }
     a:focus-visible, summary:focus-visible, .hero-playback:focus-visible { outline: 3px solid #e79428; outline-offset: 5px; }
     .wrap { width: min(100% - 2.5rem, 69rem); margin-inline: auto; }
@@ -110,9 +109,8 @@
     .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.4rem; }
     .hero-actions .details-link { display: inline-flex; align-items: center; min-height: 2.75rem; }
     section { padding-block: clamp(2.75rem, 7vw, 5rem); }
-    .disciplines { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.25rem, 4vw, 3.3rem); }
-    .discipline { border-block-start: 3px solid var(--blue); padding-block-start: 1rem; }
-    .discipline p { color: var(--copy); margin-block-start: .65rem; max-width: 30rem; }
+    .lesson-overview { max-inline-size: 42rem; border-block-start: 3px solid var(--blue); padding-block-start: 1rem; }
+    .lesson-overview p { color: var(--copy); margin-block-start: .65rem; }
     .instructor { background: var(--ice); }
     .instructor .wrap { display: grid; grid-template-columns: 1fr .78fr; align-items: center; gap: clamp(1.2rem, 5vw, 4rem); }
     .instructor p { color: var(--copy); margin-block-start: .85rem; }
@@ -132,7 +130,7 @@
       .header .wrap { flex-direction: column; align-items: flex-start; padding-block: .65rem; }
       .site-nav { gap: 0 .85rem; font-size: .9rem; }
       .hero::before { background: linear-gradient(180deg, rgb(17 21 25 / 18%) 12%, rgb(17 21 25 / 64%) 43%, rgb(17 21 25 / 77%) 70%, rgb(17 21 25 / 65%) 100%); }
-      .instructor .wrap, .disciplines { grid-template-columns: 1fr; }
+      .instructor .wrap { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -169,16 +167,10 @@
   </div>
 
   <main id="details">
-    <section class="wrap" aria-labelledby="ski-lessons snowboard-lessons">
-      <div class="disciplines">
-        <article class="discipline">
-          <h2 id="ski-lessons">שיעורי סקי</h2>
-          <p>בשיעור הראשון נכיר את המגלשיים ונלמד לגלוש ולעצור במדרון מתון. אם אתם כבר גולשים, אפשר לעבוד על פניות קצרות יותר ועל שליטה במהירות כשהמסלול נהיה תלול.</p>
-        </article>
-        <article class="discipline">
-          <h2 id="snowboard-lessons">שיעורי סנובורד</h2>
-          <p>בשיעור הראשון תתרגלו גלישה קצרה ועצירה. אם אתם כבר מחברים פניות, נעבוד על העברת המשקל מצד לצד בזמן הנכון, כדי לשמור על תנועה רציפה גם כשהשיפוע משתנה.</p>
-        </article>
+    <section class="wrap" aria-labelledby="lesson-overview-title">
+      <div class="lesson-overview">
+        <h2 id="lesson-overview-title">איך נראה שיעור?</h2>
+        <p>אם אתם חדשים על השלג, נתחיל בהיכרות עם הציוד ובתרגול גלישה ועצירה בקצב שלכם. אם אתם כבר גולשים, נבחר יחד מה לתרגל לפי הרמה שלכם ומה שתרצו לשפר.</p>
       </div>
     </section>
 
