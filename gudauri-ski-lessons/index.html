@@ -126,6 +126,7 @@
     .contact p { margin-block: .8rem 1.35rem; max-width: 38rem; color: #dbe9f5; }
     footer { padding-block: 1.15rem; background: #0b1829; color: #e5eef6; }
     .footer-content { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .4rem 1.25rem; }
+    .footer-brand img { width: 5.5rem; height: auto; border-radius: .25rem; }
     @media (max-width: 650px) {
       .header .wrap { flex-direction: column; align-items: flex-start; padding-block: .65rem; }
       .site-nav { gap: 0 .85rem; font-size: .9rem; }
@@ -212,9 +213,12 @@
 
   <footer>
     <div class="wrap footer-content">
-      <a class="brand" href="../">תומר חיון</a>
+      <a class="brand footer-brand" href="../">
+        <img src="assets/otzrot-sheleg-logo.png" width="314" height="89" alt="">
+        <span>אוצרות שלג</span>
+      </a>
       <nav class="site-nav" aria-label="ניווט תחתון">
-        <a href="../#about">על תומר</a>
+        <a href="../#about">אודות</a>
         <a href="../#services">שירותים</a>
         <a href="../#testimonials">המלצות</a>
         <a href="../#contact">יצירת קשר</a>
