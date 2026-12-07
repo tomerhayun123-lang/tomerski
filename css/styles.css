@@ -20,6 +20,18 @@
 
 html{ scroll-behavior: smooth; }
 
+@media (hover: hover) and (pointer: fine) and (forced-colors: none){
+  html::-webkit-scrollbar{ width: 15px; }
+  html::-webkit-scrollbar-track{ background: #f5f5f5; }
+  html::-webkit-scrollbar-thumb{
+    background: #737373;
+    background-clip: padding-box;
+    border: 3px solid transparent;
+    border-radius: 8px;
+  }
+  html::-webkit-scrollbar-button{ display: none; }
+}
+
 body{
   font-family: 'Heebo', Arial, sans-serif;
   color: var(--text-dark);
