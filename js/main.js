@@ -4,7 +4,7 @@ const heroVideo = document.getElementById('heroVideo');
 const heroPoster = document.getElementById('heroPoster');
 if (heroVideo && heroPoster) {
   const hidePoster = () => heroPoster.classList.add('is-hidden');
-  if (heroVideo.readyState >= 3) hidePoster();
+  if (!heroVideo.paused && heroVideo.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) hidePoster();
   else heroVideo.addEventListener('playing', hidePoster, { once: true });
 }
 

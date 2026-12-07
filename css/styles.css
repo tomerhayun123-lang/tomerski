@@ -94,24 +94,8 @@ ul{ list-style:none; }
   top:0; right:0; left:0;
   z-index: 100;
   padding: 18px 0;
+  background: linear-gradient(180deg, rgba(13,27,42,0.66) 0%, rgba(13,27,42,0.54) 70%, transparent 100%);
   transition: padding .25s ease, box-shadow .25s ease;
-}
-/* Ski photo behind the header, kept translucent (via opacity, not a flat
-   overlay) so the falling snow in the hero underneath still reads through it. */
-.site-header::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  background-image: url('../images/ski-background.jpg');
-  background-size: cover;
-  background-position: center 20%;
-  opacity: 0.3;
-  z-index:0;
-  transition: opacity .25s ease;
-  pointer-events: none;
-}
-.site-header.scrolled::before{
-  opacity: 0.16;
 }
 .site-header.scrolled{
   background: rgba(13,27,42,0.82);
@@ -288,7 +272,7 @@ ul{ list-style:none; }
   position:absolute;
   inset:0;
   z-index:2;
-  background-image: linear-gradient(180deg, rgba(8,16,26,0.32) 0%, rgba(8,16,26,0.58) 50%, rgba(8,16,26,0.85) 100%);
+  background-image: linear-gradient(180deg, rgba(8,16,26,0.12) 0%, rgba(8,16,26,0.20) 20%, rgba(8,16,26,0.58) 50%, rgba(8,16,26,0.85) 100%);
 }
 .hero-content{
   position:relative;
