@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tomerski-gudauri.pages.dev/sitemap.xml
+Sitemap: https://tomerski.pro/sitemap.xml
