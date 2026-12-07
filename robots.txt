@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tomerski-gudauri.pages.dev/sitemap.xml
