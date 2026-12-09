@@ -834,5 +834,26 @@ ul{ list-style:none; }
   .hero-content{ margin: 0 auto; }
   .hero-actions{ justify-content:center; }
   .section{ padding: 70px 0; }
-  .philosophy-cards{ grid-template-columns: 1fr; }
+  .philosophy{ --bg-philosophy: none; }
+  .philosophy-cards{
+    --wave-height: clamp(230px, 62vw, 380px);
+    position: relative;
+    grid-template-columns: 1fr;
+    padding-top: calc(var(--wave-height) - 24px);
+  }
+  .philosophy-cards::before{
+    content: "";
+    position: absolute;
+    inset: 0 -24px auto;
+    height: var(--wave-height);
+    background:
+      linear-gradient(to bottom, var(--navy) 0%, transparent 18% 75%, var(--navy) 100%),
+      url('../images/tomer-wave.jpeg') 60% center / cover no-repeat;
+  }
+  .philosophy .ph-card{
+    position: relative;
+    background: rgba(13,27,42,0.88);
+    backdrop-filter: none;
+  }
+  .philosophy .ph-card p{ color: #e5edf5; }
 }
