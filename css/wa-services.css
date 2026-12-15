@@ -21,3 +21,28 @@
 .wa-service-submit:focus-visible,.wa-service-close:focus-visible,.wa-service-option:focus-within { outline:3px solid #1b78bc; outline-offset:2px; }
 html.wa-service-open { overflow:hidden; }
 @media(max-width:380px) { .wa-service-form { padding:20px 14px 14px; gap:8px; } .wa-service-option { padding:8px 10px; } }
+
+/* Compact, responsive inquiry form */
+.wa-service-dialog { width:min(460px,calc(100% - 24px)); }
+.wa-service-form { gap:13px; padding:24px 20px 20px; }
+.wa-service-options { gap:2px; }
+.wa-service-option { min-height:43px; padding:8px 6px; border:1px solid transparent; border-radius:8px; font-weight:500; }
+.wa-service-option:has(input:checked) { background:#edf7f1; border-color:transparent; }
+.wa-section { border:0; border-top:1px solid #d8e4df; padding:15px 0 0; margin:0; min-width:0; display:grid; gap:13px; }
+.wa-section legend { font-size:1.06rem; font-weight:700; padding:0 0 0 8px; color:#152a43; }
+.wa-section > div { min-width:0; }
+.wa-field { display:grid; gap:7px; min-width:0; color:#344b60; font-size:.95rem; font-weight:600; }
+.wa-field .wa-required { display:inline; }
+.wa-field > input:not([type=checkbox]),.wa-field > select,.wa-field > textarea { display:block; width:100%; min-width:0; max-width:100%; min-height:44px; border:1px solid #c6d4d9; border-radius:12px; padding:9px 12px; font:inherit; font-size:16px; font-weight:400; background:#fff; color:#152a43; }
+.wa-field > textarea { resize:vertical; min-height:76px; }
+.wa-field > input:focus,.wa-field > select:focus,.wa-field > textarea:focus { outline:2px solid #1b78bc; outline-offset:1px; }
+.wa-field > input:disabled { background:#f2f5f5; color:#66737b; }
+.wa-field-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.wa-subfield { font-size:.85rem; font-weight:500; }
+.wa-subfield input { padding-inline:6px; }
+.wa-help { color:#526579; line-height:1.55; font-size:.82rem; font-weight:400; margin:0; }
+.wa-inline-check { display:flex; align-items:center; gap:8px; font-weight:400; min-height:32px; cursor:pointer; }
+.wa-inline-check input { accent-color:#168447; width:18px; height:18px; }
+.wa-total { font-size:.9rem; margin:0; background:#eef3f6; padding:9px 12px; border-radius:8px; }
+.wa-service-submit { min-height:50px; }
+@media(max-width:380px) { .wa-service-form { padding:20px 14px 14px; gap:11px; } .wa-field-grid { gap:6px; } .wa-subfield { font-size:.8rem; } }

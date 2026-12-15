@@ -3,17 +3,67 @@
   if (!dialog || typeof dialog.showModal !== 'function') return;
   const form = document.getElementById('wa-service-form');
   const submit = form.querySelector('[type="submit"]');
-  const preview = document.getElementById('wa-service-preview');
-  const message = document.getElementById('wa-service-message');
   const close = form.querySelector('.wa-service-close');
+  const field = name => form.elements.namedItem(name);
+  const val = name => field(name).value.trim();
+  const section = name => form.querySelector('[data-section="' + name + '"]');
+  const choices = () => Array.from(form.querySelectorAll('input[name="service"]:checked'));
+  const show = (name, visible) => {
+    const el = section(name);
+    el.hidden = !visible;
+    if (el instanceof HTMLFieldSetElement) el.disabled = !visible;
+    else el.querySelectorAll('input,select,textarea').forEach(control => { control.disabled = !visible; });
+  };
   let trigger = null;
-  const selected = () => Array.from(form.querySelectorAll('input[name="service"]:checked'), input => input.value);
-  const buildMessage = values => "היי, הגעתי דרך האתר ואשמח לקבל פרטים לגבי:" + '\n' + values.map(value => '• ' + value).join('\n');
+  const formatDate = value => value ? value.split('-').reverse().join('/') : '';
+  const buildMessage = () => {
+    const lines = ['היי, הגעתי דרך האתר ואשמח לקבל פרטים:', '', 'שירותים:'];
+    choices().forEach(choice => lines.push('• ' + choice.value));
+    if (!section('skiing').hidden) {
+      lines.push('');
+      if (!section('ski-count').hidden) lines.push('משתתפים בסקי: ' + val('skiCount'));
+      if (!section('snow-count').hidden) lines.push('משתתפים בסנובורד: ' + val('snowCount'));
+      if (!section('general-count').hidden) lines.push('מספר משתתפים: ' + val('people'));
+      if (!document.getElementById('wa-total').hidden) lines.push('סה״כ משתתפים: ' + (Number(val('skiCount')) + Number(val('snowCount'))));
+      lines.push('תאריכי גלישה: ' + (field('datesUnknown').checked ? 'טרם נקבעו' : formatDate(val('skiStart')) + ' – ' + formatDate(val('skiEnd'))));
+      lines.push('יעד הגלישה: ' + (val('destination') === 'יעד אחר' ? val('otherDestination') : val('destination')));
+    }
+    if (!section('transfer').hidden) {
+      lines.push('', 'פרטי ההסעה:', 'נקודת איסוף: ' + val('pickup'), 'יעד: ' + val('dropoff'),
+        'תאריך ושעת איסוף: ' + formatDate(val('pickupDate')) + ' ' + val('pickupTime'),
+        'מספר נוסעים: ' + val('passengers'), 'סוג ההסעה: ' + val('direction'));
+      if (!section('return').hidden) lines.push('תאריך ושעת חזרה: ' + formatDate(val('returnDate')) + ' ' + val('returnTime'));
+    }
+    if (val('notes')) lines.push('', 'פרטים נוספים: ' + val('notes'));
+    return lines.join('\n');
+  };
   const refresh = () => {
-    const values = selected();
-    submit.disabled = values.length === 0;
-    preview.hidden = values.length === 0;
-    message.textContent = values.length ? buildMessage(values) : '';
+    const kinds = choices().map(choice => choice.dataset.kind);
+    const ski = kinds.includes('ski'), snow = kinds.includes('snow');
+    const skiing = ski || snow || kinds.includes('gear') || kinds.includes('package');
+    show('skiing', skiing);
+    show('ski-count', ski);
+    show('snow-count', snow);
+    show('general-count', skiing && !ski && !snow);
+    show('other-destination', skiing && val('destination') === 'יעד אחר');
+    const unknown = field('datesUnknown').checked;
+    field('skiStart').disabled = !skiing || unknown;
+    field('skiEnd').disabled = !skiing || unknown;
+    field('skiEnd').min = val('skiStart');
+    const both = ski && snow;
+    document.getElementById('wa-total').hidden = !both;
+    document.getElementById('wa-total-count').textContent = Number(val('skiCount')) + Number(val('snowCount'));
+    const transfer = kinds.includes('transfer');
+    show('transfer', transfer);
+    show('return', transfer && val('direction') === 'הלוך ושוב');
+    field('returnDate').min = val('pickupDate');
+    const sameDay = val('pickupDate') && val('returnDate') === val('pickupDate');
+    field('returnTime').min = sameDay ? val('pickupTime') : '';
+    ['pickup','dropoff','otherDestination'].forEach(name => {
+      const el = field(name);
+      el.setCustomValidity(el.value && !val(name) ? 'יש להזין פרטים' : '');
+    });
+    submit.disabled = kinds.length === 0;
   };
   document.querySelectorAll('a[data-wa-services]').forEach(link => {
     link.setAttribute('aria-haspopup', 'dialog');
@@ -24,10 +74,12 @@
       form.reset();
       refresh();
       dialog.showModal();
+      dialog.scrollTop = 0;
       document.documentElement.classList.add('wa-service-open');
       close.focus();
     });
   });
+  form.addEventListener('input', refresh);
   form.addEventListener('change', refresh);
   close.addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => {
@@ -41,9 +93,9 @@
   });
   form.addEventListener('submit', event => {
     event.preventDefault();
-    const values = selected();
-    if (!values.length) return;
-    const url = 'https://wa.me/972547633664?text=' + encodeURIComponent(buildMessage(values));
+    refresh();
+    if (!choices().length || !form.reportValidity()) return;
+    const url = 'https://wa.me/972547633664?text=' + encodeURIComponent(buildMessage());
     dialog.close();
     window.location.assign(url);
   });

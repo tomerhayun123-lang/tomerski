@@ -142,7 +142,7 @@
       .instructor .wrap { grid-template-columns: 1fr; }
     }
   </style>
-<link rel="stylesheet" href="../css/wa-services.css?v=1">
+<link rel="stylesheet" href="../css/wa-services.css?v=2">
 </head>
 <body>
   <div class="hero">
@@ -273,21 +273,58 @@
 <dialog id="wa-service-dialog" class="wa-service-dialog" aria-labelledby="wa-service-title" aria-describedby="wa-service-description" dir="rtl">
   <form id="wa-service-form" class="wa-service-form">
     <button type="button" class="wa-service-close" aria-label="סגירה">×</button>
-    <p class="wa-service-brand">אוצרות שלג ❄️</p>
+    <p class="wa-service-brand">❄️ אוצרות שלג</p>
     <h2 id="wa-service-title">איך נוכל לעזור לכם?</h2>
-    <p id="wa-service-description">ניתן לבחור יותר מאפשרות אחת</p>
+    <p id="wa-service-description">ניתן לבחור מספר אפשרויות</p>
     <div class="wa-service-options">
-      <label class="wa-service-option"><input type="checkbox" name="service" value="הדרכת סקי"><span>הדרכת סקי</span></label>
-      <label class="wa-service-option"><input type="checkbox" name="service" value="הדרכת סנובורד"><span>הדרכת סנובורד</span></label>
-      <label class="wa-service-option"><input type="checkbox" name="service" value="השכרת ציוד"><span>השכרת ציוד</span></label>
-      <label class="wa-service-option"><input type="checkbox" name="service" value="חבילת סקי בהתאמה אישית"><span>חבילת סקי בהתאמה אישית</span></label>
-      <label class="wa-service-option"><input type="checkbox" name="service" value="הסעות"><span>הסעות</span></label>
-      <label class="wa-service-option"><input type="checkbox" name="service" value="שאלה אחרת"><span>שאלה אחרת</span></label>
+      <label class="wa-service-option"><input type="checkbox" name="service" value="הדרכות סקי" data-kind="ski"><span>⛷️ הדרכות סקי</span></label>
+      <label class="wa-service-option"><input type="checkbox" name="service" value="הדרכות סנובורד" data-kind="snow"><span>🏂 הדרכות סנובורד</span></label>
+      <label class="wa-service-option"><input type="checkbox" name="service" value="השכרת ציוד" data-kind="gear"><span>🎿 השכרת ציוד</span></label>
+      <label class="wa-service-option"><input type="checkbox" name="service" value="הסעות" data-kind="transfer"><span>🚐 הסעות</span></label>
+      <label class="wa-service-option"><input type="checkbox" name="service" value="חבילת חופשת סקי" data-kind="package"><span>🏔️ חבילת חופשת סקי</span></label>
+      <label class="wa-service-option"><input type="checkbox" name="service" value="אחר" data-kind="other"><span>אחר</span></label>
     </div>
-    <div id="wa-service-preview" class="wa-service-preview" hidden><p>ההודעה שתיפתח בוואטסאפ:</p><p id="wa-service-message"></p></div>
+    <fieldset class="wa-section" data-section="skiing" hidden disabled>
+      <div data-section="ski-count" hidden>
+        <label class="wa-field">מספר משתתפים בסקי *<input name="skiCount" type="number" min="1" step="1" inputmode="numeric" placeholder="מספר משתתפים" required></label>
+      </div>
+      <div data-section="snow-count" hidden>
+        <label class="wa-field">מספר משתתפים בסנובורד *<input name="snowCount" type="number" min="1" step="1" inputmode="numeric" placeholder="מספר משתתפים" required></label>
+      </div>
+      <div data-section="general-count" hidden>
+        <label class="wa-field">מספר משתתפים *<input name="people" type="number" min="1" step="1" inputmode="numeric" placeholder="מספר משתתפים" required></label>
+      </div>
+      <p id="wa-total" class="wa-total" hidden>סה״כ משתתפים: <strong id="wa-total-count"></strong></p>
+      <div class="wa-field"><span>תאריכי הגלישה *</span>
+        <div class="wa-field-grid">
+          <label class="wa-field wa-subfield">יום גלישה ראשון<input type="date" name="skiStart" required></label>
+          <label class="wa-field wa-subfield">יום גלישה אחרון<input type="date" name="skiEnd" required></label>
+        </div>
+        <p class="wa-help">יש לציין את ימי הגלישה בפועל, ללא ימי ההגעה והעזיבה. אין הדרכות בשבת.</p>
+        <label class="wa-inline-check"><input type="checkbox" name="datesUnknown"> טרם נקבעו תאריכים</label>
+      </div>
+      <label class="wa-field">יעד הגלישה<select name="destination"><option>גודאורי</option><option>יעד אחר</option><option>טרם החלטנו</option></select></label>
+      <label class="wa-field" data-section="other-destination" hidden>שם יעד הגלישה<input name="otherDestination" type="text" maxlength="100" placeholder="שם היעד" required></label>
+    </fieldset>
+    <fieldset class="wa-section" data-section="transfer" hidden disabled>
+      <legend>פרטי ההסעה</legend>
+      <label class="wa-field">נקודת איסוף *<input type="text" name="pickup" maxlength="150" placeholder="עיר, שדה תעופה או מלון" required></label>
+      <label class="wa-field">יעד הנסיעה *<input type="text" name="dropoff" maxlength="150" placeholder="עיר, אתר סקי או מלון" required></label>
+      <div class="wa-field-grid">
+        <label class="wa-field wa-subfield">תאריך איסוף *<input type="date" name="pickupDate" required></label>
+        <label class="wa-field wa-subfield">שעת איסוף *<input type="time" name="pickupTime" required></label>
+      </div>
+      <label class="wa-field">מספר נוסעים *<input type="number" name="passengers" min="1" step="1" inputmode="numeric" placeholder="מספר נוסעים" required></label>
+      <label class="wa-field">סוג ההסעה<select name="direction"><option value="כיוון אחד">כיוון אחד</option><option value="הלוך ושוב">הלוך ושוב</option></select></label>
+      <div class="wa-field-grid" data-section="return" hidden>
+        <label class="wa-field wa-subfield">תאריך חזרה *<input type="date" name="returnDate" required></label>
+        <label class="wa-field wa-subfield">שעת חזרה *<input type="time" name="returnTime" required></label>
+      </div>
+    </fieldset>
+    <label class="wa-field">פרטים נוספים (לא חובה)<textarea name="notes" rows="3" maxlength="600" placeholder="גילאים, רמת גלישה, בקשות מיוחדות..."></textarea></label>
     <button class="wa-service-submit" type="submit" disabled>המשך לוואטסאפ</button>
   </form>
 </dialog>
-<script src="../js/wa-services.js?v=1"></script>
+<script src="../js/wa-services.js?v=2"></script>
 </body>
 </html>
