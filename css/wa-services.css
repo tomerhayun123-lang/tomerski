@@ -46,3 +46,22 @@ html.wa-service-open { overflow:hidden; }
 .wa-total { font-size:.9rem; margin:0; background:#eef3f6; padding:9px 12px; border-radius:8px; }
 .wa-service-submit { min-height:50px; }
 @media(max-width:380px) { .wa-service-form { padding:20px 14px 14px; gap:11px; } .wa-field-grid { gap:6px; } .wa-subfield { font-size:.8rem; } }
+
+/* Pricing in the WhatsApp inquiry dialog only */
+.wa-pricing { display:grid; gap:8px; min-width:0; }
+.wa-price-details { border:1px solid #d4e3ee; border-radius:10px; background:#f3f8fd; overflow:hidden; margin:0; padding:0; }
+.wa-price-details summary { display:flex; align-items:center; justify-content:space-between; gap:8px; cursor:pointer; list-style:none; min-height:44px; color:#145d98; font-weight:700; padding:10px 12px; }
+.wa-price-details summary::-webkit-details-marker { display:none; }
+.wa-price-details summary:focus-visible { outline:2px solid #145d98; outline-offset:-3px; }
+.wa-price-chevron { font-size:1.2rem; line-height:1; }
+.wa-price-details[open] .wa-price-chevron { transform:rotate(180deg); }
+.wa-price-table-wrap { padding:0 9px 10px; }
+.wa-price-help { margin:5px 0 9px; font-size:.8rem; line-height:1.5; color:#445972; }
+.wa-price-table { width:100%; table-layout:fixed; border-collapse:collapse; font-size:.87rem; line-height:1.4; color:#152a43; }
+.wa-price-table th,.wa-price-table td { padding:7px 3px; text-align:center; border-bottom:1px solid #d4e3ee; }
+.wa-price-table thead th { background:#101f33; color:#fff; font-weight:600; }
+.wa-price-table tbody th { font-weight:500; }
+.wa-price-table tbody td { direction:ltr; font-variant-numeric:tabular-nums; }
+.wa-price-table tbody td:nth-child(2) { color:#145d98; font-weight:700; }
+.wa-price-table tbody tr:nth-child(odd) { background:white; }
+.wa-price-estimate { border:1px solid #d4e3ee; border-radius:10px; background:#edf6fc; color:#152a43; padding:10px 12px; font-size:.9rem; line-height:1.55; white-space:pre-line; overflow-wrap:anywhere; }

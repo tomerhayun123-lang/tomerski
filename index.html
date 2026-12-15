@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css?v=16">
 <style>.gudauri-service-link { margin-block-start: 2rem; text-align: center; }</style>
-<link rel="stylesheet" href="css/wa-services.css?v=2">
+<link rel="stylesheet" href="css/wa-services.css?v=3">
 </head>
 <body>
 
@@ -349,6 +349,29 @@
         <label class="wa-field">מספר משתתפים *<input name="people" type="number" min="1" step="1" inputmode="numeric" placeholder="מספר משתתפים" required></label>
       </div>
       <p id="wa-total" class="wa-total" hidden>סה״כ משתתפים: <strong id="wa-total-count"></strong></p>
+      <div class="wa-pricing" data-section="pricing" hidden>
+        <details class="wa-price-details">
+          <summary><span>מחירון הדרכות בגודאורי</span><span class="wa-price-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="wa-price-table-wrap">
+            <p class="wa-price-help">מחיר באירו לאדם עבור שעתיים של הדרכה, לפי גודל הקבוצה.</p>
+            <table class="wa-price-table">
+              <thead><tr><th scope="col">משתתפים</th><th scope="col">לאדם</th><th scope="col">לקבוצה</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">פרטי (1)</th><td>€130</td><td>€130</td></tr>
+                <tr><th scope="row">זוגי (2)</th><td>€80</td><td>€160</td></tr>
+                <tr><th scope="row">3</th><td>€70</td><td>€210</td></tr>
+                <tr><th scope="row">4</th><td>€60</td><td>€240</td></tr>
+                <tr><th scope="row">5</th><td>€55</td><td>€275</td></tr>
+                <tr><th scope="row">6</th><td>€55</td><td>€330</td></tr>
+                <tr><th scope="row">7</th><td>€50</td><td>€350</td></tr>
+                <tr><th scope="row">8</th><td>€50</td><td>€400</td></tr>
+              </tbody>
+            </table>
+            <p class="wa-price-help">מעל 8 משתתפים בענף אחד: הצעה אישית.</p>
+          </div>
+        </details>
+        <div id="wa-price-estimate" class="wa-price-estimate" aria-live="polite" hidden></div>
+      </div>
       <div class="wa-field"><span>תאריכי הגלישה *</span>
         <div class="wa-field-grid">
           <label class="wa-field wa-subfield">יום גלישה ראשון<input type="date" name="skiStart" required></label>
@@ -379,6 +402,6 @@
     <button class="wa-service-submit" type="submit" disabled>המשך לוואטסאפ</button>
   </form>
 </dialog>
-<script src="js/wa-services.js?v=2"></script>
+<script src="js/wa-services.js?v=3"></script>
 </body>
 </html>

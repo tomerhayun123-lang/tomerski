@@ -37,6 +37,31 @@
     if (val('notes')) lines.push('', 'פרטים נוספים: ' + val('notes'));
     return lines.join('\n');
   };
+  const rates = [0,130,80,70,60,55,55,50,50];
+  const priceEstimate = (ski, snow) => {
+    const pricing = section('pricing');
+    const visible = (ski || snow) && val('destination') === 'גודאורי';
+    pricing.hidden = !visible;
+    const estimate = document.getElementById('wa-price-estimate');
+    if (!visible) { estimate.hidden = true; pricing.querySelector('details').open = false; return; }
+    const groups = [];
+    if (ski) groups.push(['סקי',Number(val('skiCount'))]);
+    if (snow) groups.push(['סנובורד',Number(val('snowCount'))]);
+    const lines = [];
+    let total = 0;
+    let allPriced = true;
+    groups.forEach(([label,count]) => {
+      if (!Number.isInteger(count) || count < 1) { allPriced = false; return; }
+      if (count > 8) { lines.push(label + ': הצעת מחיר אישית'); allPriced = false; return; }
+      const rate = rates[count];
+      const groupTotal = count * rate;
+      total += groupTotal;
+      lines.push(label + ': €' + rate + ' לאדם · €' + groupTotal + ' לקבוצה');
+    });
+    if (groups.length > 1 && allPriced) lines.push('סה״כ לשתי הקבוצות: €' + total);
+    estimate.hidden = lines.length === 0;
+    estimate.textContent = lines.length ? 'מחיר משוער לשעתיים של הדרכה\n' + lines.join('\n') + '\nהמחיר הסופי ייקבע לפי פרטי ההדרכה והזמינות.' : '';
+  };
   const refresh = () => {
     const kinds = choices().map(choice => choice.dataset.kind);
     const ski = kinds.includes('ski'), snow = kinds.includes('snow');
@@ -53,6 +78,7 @@
     const both = ski && snow;
     document.getElementById('wa-total').hidden = !both;
     document.getElementById('wa-total-count').textContent = Number(val('skiCount')) + Number(val('snowCount'));
+    priceEstimate(ski, snow);
     const transfer = kinds.includes('transfer');
     show('transfer', transfer);
     show('return', transfer && val('direction') === 'הלוך ושוב');
@@ -72,6 +98,7 @@
       event.preventDefault();
       trigger = link;
       form.reset();
+      section('pricing').querySelector('details').open = false;
       refresh();
       dialog.showModal();
       dialog.scrollTop = 0;
