@@ -1,0 +1,23 @@
+/* WhatsApp service selector — shared by both site pages */
+.wa-service-dialog { box-sizing:border-box; position:fixed; inset:0; margin:auto; width:min(460px,calc(100% - 24px)); max-height:calc(100% - 24px); max-height:calc(100dvh - 24px); overflow:auto; overscroll-behavior:contain; border:1px solid #d8e4df; border-radius:18px; padding:0; background:#fff; color:#152a43; box-shadow:0 20px 65px #071b3055; font:inherit; }
+.wa-service-dialog::backdrop { background:#081728aa; }
+.wa-service-dialog *, .wa-service-dialog *::before, .wa-service-dialog *::after { box-sizing:border-box; }
+.wa-service-dialog [hidden] { display:none !important; }
+.wa-service-form { display:grid; gap:10px; padding:24px 20px 20px; position:relative; }
+.wa-service-form .wa-service-brand { color:#147746; font-size:1.08rem; font-weight:700; margin:0 32px; text-align:center; }
+.wa-service-form h2 { margin:0; color:#152a43; font-size:1.5rem; line-height:1.3; text-align:center; }
+.wa-service-form #wa-service-description { margin:0 0 4px; color:#526579; text-align:center; font-size:.95rem; }
+.wa-service-close { position:absolute; inset-inline-end:10px; inset-block-start:10px; border:0; border-radius:50%; background:#eef3f6; color:#152a43; width:40px; height:40px; font:inherit; font-size:26px; line-height:1; cursor:pointer; }
+.wa-service-options { display:grid; gap:7px; }
+.wa-service-option { display:flex; align-items:center; gap:12px; padding:10px 13px; min-height:44px; border:1px solid #d8e4df; border-radius:10px; cursor:pointer; background:#fff; color:#152a43; line-height:1.3; font-weight:600; }
+.wa-service-option:has(input:checked) { background:#e8f8ee; border-color:#17834b; }
+.wa-service-option input { inline-size:19px; block-size:19px; margin:0; flex:none; accent-color:#168447; }
+.wa-service-preview { background:#e8f8ee; color:#214a33; border-radius:10px; padding:10px 13px; font-size:.85rem; line-height:1.45; }
+.wa-service-preview p { margin:0; color:inherit; }
+.wa-service-preview p:first-child { font-weight:700; margin-bottom:4px; }
+#wa-service-message { white-space:pre-line; overflow-wrap:anywhere; }
+.wa-service-submit { width:100%; min-height:48px; border:0; border-radius:10px; background:#168447; color:#fff; font:inherit; font-weight:700; cursor:pointer; }
+.wa-service-submit:disabled { background:#e0e6e3; color:#5e6a64; cursor:not-allowed; }
+.wa-service-submit:focus-visible,.wa-service-close:focus-visible,.wa-service-option:focus-within { outline:3px solid #1b78bc; outline-offset:2px; }
+html.wa-service-open { overflow:hidden; }
+@media(max-width:380px) { .wa-service-form { padding:20px 14px 14px; gap:8px; } .wa-service-option { padding:8px 10px; } }
