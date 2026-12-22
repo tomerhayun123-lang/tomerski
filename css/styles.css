@@ -686,14 +686,14 @@ ul{ list-style:none; }
   width:100%;
   height:auto;
 }
-/* Trim only the extra chat background in Daniel’s gallery thumbnail. */
+/* Trim the empty left margin while keeping Daniel’s message and profile photo. */
 .review-gallery-item--daniel{
-  aspect-ratio: 850 / 542;
+  aspect-ratio: 965 / 542;
 }
 .review-gallery-item--daniel img{
   height:100%;
   object-fit:cover;
-  object-position:66% center;
+  object-position:right center;
 }
 
 /* ---------- Lightbox ---------- */
