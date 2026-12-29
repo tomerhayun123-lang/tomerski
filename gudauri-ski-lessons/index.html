@@ -350,5 +350,17 @@
   </form>
 </dialog>
 <script src="../js/wa-services.js?v=3"></script>
+<script>
+(() => {
+  if (new URLSearchParams(location.search).get('form') !== 'lessons') return;
+  const dialog = document.getElementById('wa-service-dialog');
+  const link = document.querySelector('a.cta[data-wa-services][aria-haspopup="dialog"]');
+  if (!link || !dialog || dialog.open || typeof dialog.showModal !== 'function') return;
+
+  // פתיחה דרך הטופס הקיים ומניעת מעבר אוטומטי לוואטסאפ גם אם הפתיחה נכשלת.
+  link.addEventListener('click', event => event.preventDefault(), { capture: true, once: true });
+  link.click();
+})();
+</script>
 </body>
 </html>
