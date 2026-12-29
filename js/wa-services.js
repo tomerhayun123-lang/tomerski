@@ -3,6 +3,8 @@
   if (!dialog || typeof dialog.showModal !== 'function') return;
   const form = document.getElementById('wa-service-form');
   const submit = form.querySelector('[type="submit"]');
+  const whatsappLabel = submit.textContent;
+  const tripPlanner = 'https://otzrot-sheleg-trip.fastdrift16.chatgpt.site/?src=site';
   const close = form.querySelector('.wa-service-close');
   const field = name => form.elements.namedItem(name);
   const val = name => field(name).value.trim();
@@ -65,7 +67,11 @@
   const refresh = () => {
     const kinds = choices().map(choice => choice.dataset.kind);
     const ski = kinds.includes('ski'), snow = kinds.includes('snow');
-    const skiing = ski || snow || kinds.includes('gear') || kinds.includes('package');
+    const packageOnly = kinds.length === 1 && kinds[0] === 'package';
+    const skiing = !packageOnly && (ski || snow || kinds.includes('gear') || kinds.includes('package'));
+    field('notes').closest('label').hidden = packageOnly;
+    field('notes').disabled = packageOnly;
+    submit.textContent = packageOnly ? 'המשך לתכנון החופשה' : whatsappLabel;
     show('skiing', skiing);
     show('ski-count', ski);
     show('snow-count', snow);
@@ -90,6 +96,7 @@
       el.setCustomValidity(el.value && !val(name) ? 'יש להזין פרטים' : '');
     });
     submit.disabled = kinds.length === 0;
+    return packageOnly;
   };
   document.querySelectorAll('a[data-wa-services]').forEach(link => {
     link.setAttribute('aria-haspopup', 'dialog');
@@ -106,6 +113,7 @@
       close.focus();
     });
   });
+  form.addEventListener('reset', () => queueMicrotask(refresh));
   form.addEventListener('input', refresh);
   form.addEventListener('change', refresh);
   close.addEventListener('click', () => dialog.close());
@@ -120,7 +128,12 @@
   });
   form.addEventListener('submit', event => {
     event.preventDefault();
-    refresh();
+    const packageOnly = refresh();
+    if (packageOnly) {
+      dialog.close();
+      window.location.assign(tripPlanner);
+      return;
+    }
     if (!choices().length || !form.reportValidity()) return;
     const url = 'https://wa.me/972547633664?text=' + encodeURIComponent(buildMessage());
     dialog.close();
